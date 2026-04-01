@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>笔电租赁 | 点击预约 · 手机号登记</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f4f6fa;
+            font-family: 'Segoe UI', 'Roboto', 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+            padding: 2rem 1.5rem;
+            color: #1e2a3e;
+        }
+
+        /* 整体容器 */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* 页面头部简洁氛围 */
+        .header {
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #1e2f5e, #2b3b6e);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+        }
+        .header p {
+            color: #5c6f87;
+            margin-top: 0.5rem;
+            font-size: 0.95rem;
+            border-bottom: 1px solid #e2e8f0;
+            display: inline-block;
+            padding-bottom: 0.3rem;
+        }
+
+        /* 卡片网格 */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.8rem;
+        }
+
+        /* 卡片样式 — 干净轻量 + 微交互 */
+        .card {
+            background: #ffffff;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.02), 0 2px 6px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s ease, box-shadow 0.25s ease;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #edf2f7;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.12), 0 4px 12px rgba(0, 0, 0, 0.05);
+            border-color: #dce5f0;
+        }
+
+        /* 商品图片区 — 模拟设备展示块 风格简约+图标 */
+        .card-img {
+            background: linear-gradient(145deg, #f0f4fc, #e9eefa);
+            padding: 1.8rem 1rem 1.2rem;
+            text-align: center;
+            border-bottom: 1px solid #eef3fc;
+            position: relative;
+            transition: background 0.2s;
+        }
+        /* 设备icon占位/可爱小符号 */
+        .device-icon {
+            font-size: 3.4rem;
+            filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.08));
+            pointer-events: none;
+        }
+        .badge-hot {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: #f97316;
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 0.2rem 0.7rem;
+            border-radius: 30px;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 6px rgba(249,115,22,0.2);
+            pointer-events: none;
+        }
+        /* 爆款热租小标 */
+        .hot-rent {
+            background: #fee2e2;
+            color: #b91c1c;
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 0.2rem 0.65rem;
+            border-radius: 20px;
+            display: inline-block;
+            margin-left: 0.5rem;
+            vertical-align: middle;
+        }
+
+        /* 卡片内容 */
+        .card-content {
+            padding: 1.2rem 1.2rem 1.2rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            line-height: 1.4;
+            color: #0f172a;
+            margin-bottom: 0.35rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 0.25rem;
+        }
+        .product-sub {
+            font-size: 0.8rem;
+            color: #4b5565;
+            margin-bottom: 0.85rem;
+            border-left: 3px solid #d0ddeb;
+            padding-left: 0.5rem;
+        }
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        .tag {
+            background: #f1f5f9;
+            padding: 0.2rem 0.7rem;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: #2c3e66;
+        }
+        .tag-orange {
+            background: #fff1e6;
+            color: #c2410c;
+        }
+        .price-row {
+            margin-top: auto;
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            border-top: 1px solid #ecf3fa;
+            padding-top: 1rem;
+            margin-top: 0.8rem;
+        }
+        .price {
+            font-size: 1.7rem;
+            font-weight: 800;
+            color: #1e293b;
+            letter-spacing: -0.5px;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        .price small {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #5c6f87;
+        }
+        .rent-unit {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #5c6f87;
+        }
+        .btn-rent {
+            background: #f7fafc;
+            border: 1px solid #cfdfed;
+            border-radius: 40px;
+            padding: 0.4rem 1rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #2c4f7c;
+            transition: all 0.2s;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .btn-rent:hover {
+            background: #eef3fc;
+            border-color: #aac2db;
+            transform: scale(0.97);
+        }
+
+        /* 弹窗遮罩 */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            visibility: hidden;
+            opacity: 0;
+            transition: visibility 0.2s, opacity 0.2s ease;
+        }
+        .modal-overlay.active {
+            visibility: visible;
+            opacity: 1;
+        }
+        .modal-container {
+            background: #ffffff;
+            max-width: 380px;
+            width: 90%;
+            border-radius: 2rem;
+            box-shadow: 0 30px 40px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            transform: scale(0.96);
+            transition: transform 0.2s ease;
+        }
+        .modal-overlay.active .modal-container {
+            transform: scale(1);
+        }
+        .modal-header {
+            padding: 1.5rem 1.5rem 0.5rem 1.5rem;
+            font-size: 1.4rem;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eff3f8;
+        }
+        .modal-header h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #0f2b3d;
+        }
+        .close-modal {
+            font-size: 1.6rem;
+            cursor: pointer;
+            line-height: 1;
+            color: #8f9bb3;
+            transition: color 0.2s;
+        }
+        .close-modal:hover {
+            color: #1e293b;
+        }
+        .modal-body {
+            padding: 1.5rem;
+        }
+        .device-name-preview {
+            background: #f0f4fa;
+            padding: 0.5rem 0.8rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #1f3a6b;
+            margin-bottom: 1.2rem;
+            display: inline-block;
+        }
+        .price-preview {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #2c4f7c;
+            margin-bottom: 1rem;
+        }
+        .input-group {
+            margin-bottom: 1.2rem;
+        }
+        .input-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 0.4rem;
+            color: #334155;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            border: 1px solid #cfdfed;
+            border-radius: 1.2rem;
+            font-size: 1rem;
+            outline: none;
+            transition: border 0.2s;
+            background: #fefefe;
+        }
+        .input-group input:focus {
+            border-color: #2c6e9e;
+            box-shadow: 0 0 0 2px rgba(44,110,158,0.1);
+        }
+        .confirm-btn {
+            background: #1e3a5f;
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 0.85rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+            margin-top: 0.8rem;
+        }
+        .confirm-btn:hover {
+            background: #0f2e4a;
+        }
+        .confirm-btn:active {
+            transform: scale(0.98);
+        }
+        .error-msg {
+            color: #e03a3a;
+            font-size: 0.75rem;
+            margin-top: 0.3rem;
+            display: none;
+        }
+        .toast-success {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) scale(0.9);
+            background: #1f2e3ecc;
+            backdrop-filter: blur(12px);
+            background-color: #1f2e3e;
+            color: white;
+            padding: 0.8rem 1.6rem;
+            border-radius: 60px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            z-index: 1100;
+            opacity: 0;
+            transition: opacity 0.2s, transform 0.2s;
+            pointer-events: none;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+        .toast-success.show {
+            opacity: 1;
+            transform: translateX(-50%) scale(1);
+        }
+
+        .footer-note {
+            margin-top: 3rem;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #7e8b9e;
+            border-top: 1px solid #e2edf7;
+            padding-top: 2rem;
+        }
+
+        @media (max-width: 640px) {
+            body {
+                padding: 1.2rem;
+            }
+            .grid {
+                gap: 1.2rem;
+            }
+            .price {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>📋 笔电租赁·热租精选</h1>
+        <p>点击图片或价格 · 登记手机号即可预约 | 爆款日租 轻松下单</p>
+    </div>
+
+    <div class="grid" id="productsGrid">
+        <!-- 所有卡片将通过JS动态生成，便于统一绑定事件与数据，同时完全保留原图文内容 -->
+    </div>
+
+    <div class="footer-note">
+        ⚡ 点击任意卡片图片或每日租金价格，填写手机号完成预约，立即体验“预约成功”<br>
+        联想 | ThinkPad | 华为荣耀 | 小米 | 惠普 | Apple MacBook Air —— 学生/商务/设计 一键租赁
+    </div>
+</div>
+
+<!-- 手机号预约弹窗 -->
+<div id="bookingModal" class="modal-overlay">
+    <div class="modal-container">
+        <div class="modal-header">
+            <h3>📞 预约租赁</h3>
+            <span class="close-modal" id="closeModalBtn">&times;</span>
+        </div>
+        <div class="modal-body">
+            <div id="modalDevicePreview" class="device-name-preview">联想小新T490</div>
+            <div id="modalPricePreview" class="price-preview">￥1.98/天</div>
+            <div class="input-group">
+                <label>📱 手机号码</label>
+                <input type="tel" id="phoneInput" placeholder="请输入11位手机号" maxlength="11" autocomplete="off">
+                <div id="phoneError" class="error-msg">请填写正确的11位手机号码</div>
+            </div>
+            <button class="confirm-btn" id="confirmBookingBtn">确认预约</button>
+        </div>
+    </div>
+</div>
+
+<div id="toastMsg" class="toast-success">✅ 预约成功！</div>
+
+<script>
+    // 根据原始图片内容构建完整商品列表 (包含标题，子标题，价格，标签，热租标记等)
+    const productsData = [
+        { id: 1, title: "联想小新T490", sub: "高性能商务轻薄本 · 学生网课优选", price: 1.98, priceUnit: "/天", tags: ["商务办公", "学生网课", "追剧神器"], hotBadge: "🔥 爆款", icon: "💻✨", extraClass: "" },
+        { id: 2, title: "联想T440", sub: "经典办公本 · 性价比之选", price: 1.81, priceUnit: "/天", tags: ["商务办公", "学生网课", "耐用经典"], hotBadge: "爆款热租", icon: "💼💻" },
+        { id: 3, title: "ThinkPad T440 商务办公本", sub: "经典小黑 · 稳定可靠 办公利器", price: 2.49, priceUnit: "/天", tags: ["商务办公", "耐用军工品质", "爆款热租"], hotBadge: "⭐ 推荐", icon: "🔲💻" },
+        { id: 4, title: "联想T440 i5 8G", sub: "i5处理器 · 8G内存 流畅网课办公", price: 5.58, priceUnit: "/天", tags: ["商务办公", "学生网课", "追剧流畅"], hotBadge: "", icon: "⚙️💻" },
+        { id: 5, title: "华为荣耀MateBook D14 轻薄本", sub: "全面屏设计 · 超便携 高颜值", price: 5.66, priceUnit: "/天", tags: ["轻薄设计", "商务办公", "学生网课追剧"], hotBadge: "✨ 轻薄爆款", icon: "📱💨" },
+        { id: 6, title: "华为荣耀MateBook D14 锐龙版", sub: "轻薄金属机身 · 长续航办公学习", price: 5.66, priceUnit: "/天", tags: ["高性能轻薄", "学生网课", "追剧推荐"], hotBadge: "", icon: "🌟💻" },
+        { id: 7, title: "ThinkPad T460 / W541 工作站", sub: "六代i7专业图形 · 设计办公游戏本", price: 5.26, priceUnit: "/天", tags: ["图形设计", "商务办公", "高性能游戏"], hotBadge: "", icon: "🖥️⚡" },
+        { id: 8, title: "商务办公笔记本 · 爆款热租", sub: "网课追剧全能本 | 企业信用免押", price: 1.81, priceUnit: "/天", tags: ["商务办公", "学生网课", "追剧影音", "企业优选"], hotBadge: "🏆 热租榜首", icon: "📚💻" },
+        { id: 9, title: "联想ThinkPad T440 经典版", sub: "办公设计 · 稳定耐用", price: 1.81, priceUnit: "/天", tags: ["企业信用", "商务办公", "经济型热租"], hotBadge: "", icon: "🔘💻" },
+        { id: 10, title: "小米 RedmiBook 商务本", sub: "轻薄性能 办公设计游戏皆可", price: 3.66, priceUnit: "/天", tags: ["办公设计", "游戏本", "高色域屏"], hotBadge: "", icon: "🔴💻" },
+        { id: 11, title: "惠普 Zbook 15 G3 移动工作站", sub: "六代i7 专业图形卡 4K设计本", price: 5.26, priceUnit: "/天", tags: ["图形设计", "3D渲染", "商务办公"], hotBadge: "设计师优选", icon: "🎨🖌️" },
+        { id: 12, title: "Apple MacBook Air 超薄款 MD760", sub: "13.3英寸 95新 轻薄便携", price: 2.47, priceUnit: "/天", tags: ["苹果生态", "超薄设计", "办公追剧"], hotBadge: "", icon: "🍏💻" },
+        { id: 13, title: "Apple MacBook Air M1 八核", sub: "13.3英寸 原色视网膜 包邮特惠", price: 8.22, priceUnit: "/天", tags: ["M1芯片", "超长续航", "高性能办公"], hotBadge: "M1 旗舰", icon: "🍎⚡" },
+        { id: 14, title: "脑蚂蚁企业信用专享", sub: "企业租本免押金 · 批量优惠方案", price: null, priceUnit: "企业特惠", tags: ["企业信用租", "办公设计游戏本", "批量可谈"], hotBadge: "", icon: "🐜📋", specialPriceText: "咨询" }
+    ];
+
+    // 渲染网格
+    const gridContainer = document.getElementById('productsGrid');
+
+    function renderProducts() {
+        let html = '';
+        productsData.forEach(product => {
+            const priceDisplay = (product.price !== null) ? `￥${product.price.toFixed(2)}<small>${product.priceUnit}</small>` : (product.specialPriceText || '咨询');
+            const priceHtml = (product.price !== null) ? `<div class="price" data-product-id="${product.id}">${priceDisplay}</div>` : `<div class="price" data-product-id="${product.id}" style="font-size:1.3rem;">${priceDisplay}</div>`;
+            const hotBadgeHtml = product.hotBadge ? `<div class="badge-hot">${product.hotBadge}</div>` : '';
+            // 生成标签
+            const tagsHtml = product.tags.map(tag => `<span class="tag ${tag.includes('爆款') || tag.includes('热租') ? 'tag-orange' : ''}">${tag}</span>`).join('');
+            // 是否展示额外热租小标
+            const hotRentSpan = (product.title.includes("热租") || product.tags.some(t => t.includes("爆款"))) && !product.hotBadge ? '<span class="hot-rent">热租中</span>' : '';
+            html += `
+                <div class="card" data-product-id="${product.id}" data-product-name="${product.title}" data-product-price="${product.price !== null ? product.price : '咨询'}">
+                    <div class="card-img clickable-img" data-product-id="${product.id}">
+                        <div class="device-icon">${product.icon}</div>
+                        ${hotBadgeHtml}
+                    </div>
+                    <div class="card-content">
+                        <div class="product-title">
+                            ${product.title}
+                            ${hotRentSpan}
+                        </div>
+                        <div class="product-sub">${product.sub}</div>
+                        <div class="tags">
+                            ${tagsHtml}
+                        </div>
+                        <div class="price-row">
+                            ${priceHtml}
+                            <div class="btn-rent" data-product-id="${product.id}">📆 立即租</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+        gridContainer.innerHTML = html;
+    }
+
+    renderProducts();
+
+    // ---------- 预约弹窗逻辑 ----------
+    let currentSelectedProduct = null;  // 存储 { id, name, price }
+
+    const modal = document.getElementById('bookingModal');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const confirmBookingBtn = document.getElementById('confirmBookingBtn');
+    const phoneInput = document.getElementById('phoneInput');
+    const phoneError = document.getElementById('phoneError');
+    const modalDevicePreview = document.getElementById('modalDevicePreview');
+    const modalPricePreview = document.getElementById('modalPricePreview');
+    const toastMsg = document.getElementById('toastMsg');
+
+    // 显示弹窗
+    function showModal(productId, productName, productPrice) {
+        // 如果价格是咨询类特殊处理
+        let priceShow = '';
+        if (typeof productPrice === 'number') {
+            priceShow = `￥${productPrice.toFixed(2)}/天`;
+        } else {
+            priceShow = productPrice === '咨询' ? '企业特惠咨询' : `${productPrice}`;
+        }
+        modalDevicePreview.innerText = productName;
+        modalPricePreview.innerText = priceShow;
+        currentSelectedProduct = { id: productId, name: productName, price: productPrice };
+        phoneInput.value = '';
+        phoneError.style.display = 'none';
+        modal.classList.add('active');
+    }
+
+    // 关闭弹窗
+    function closeModal() {
+        modal.classList.remove('active');
+        currentSelectedProduct = null;
+    }
+
+    // 显示toast成功消息
+    function showToast(message = '✅ 预约成功！') {
+        toastMsg.innerText = message;
+        toastMsg.classList.add('show');
+        setTimeout(() => {
+            toastMsg.classList.remove('show');
+        }, 2000);
+    }
+
+    // 验证手机号
+    function validatePhone(phone) {
+        const phoneRegex = /^1[0-9]{10}$/;  // 简单11位手机号以1开头
+        return phoneRegex.test(phone);
+    }
+
+    // 确认预约逻辑
+    function handleConfirmBooking() {
+        if (!currentSelectedProduct) {
+            closeModal();
+            return;
+        }
+        const phone = phoneInput.value.trim();
+        if (!validatePhone(phone)) {
+            phoneError.style.display = 'block';
+            return;
+        }
+        phoneError.style.display = 'none';
+        // 预约成功逻辑：现实提示预约成功，关闭弹窗
+        // 可以加入控制台记录，并显示toast
+        console.log(`预约成功: 设备【${currentSelectedProduct.name}】, 手机号: ${phone}, 价格: ${currentSelectedProduct.price !== null ? currentSelectedProduct.price : '企业咨询'}`);
+        showToast(`🎉 预约成功！ ${currentSelectedProduct.name} 已登记，客服将联系您`);
+        closeModal();
+    }
+
+    // 全局事件委托监听（点击图片区域、价格、按钮）
+    document.body.addEventListener('click', (e) => {
+        // 查找点击的目标是否属于可触发预约的元素
+        // 条件1: 点击 .card-img (图片区域) 或者其子元素
+        let targetEl = e.target;
+        let cardImg = targetEl.closest('.clickable-img');
+        let priceEl = targetEl.closest('.price');
+        let rentBtn = targetEl.closest('.btn-rent');
+        
+        let cardElement = null;
+        let productId = null;
+        let productName = null;
+        let productPrice = null;
+
+        // 提取卡片信息函数
+        function extractProductInfo(card) {
+            if (!card) return null;
+            const id = card.getAttribute('data-product-id');
+            const name = card.getAttribute('data-product-name');
+            let priceRaw = card.getAttribute('data-product-price');
+            let priceNum = null;
+            if (priceRaw && !isNaN(parseFloat(priceRaw))) {
+                priceNum = parseFloat(priceRaw);
+            } else if (priceRaw === '咨询') {
+                priceNum = '咨询';
+            } else {
+                // 尝试从卡片内部价格元素获取
+                const priceDiv = card.querySelector('.price');
+                if (priceDiv && priceDiv.innerText) {
+                    const match = priceDiv.innerText.match(/￥([\d.]+)/);
+                    if (match) priceNum = parseFloat(match[1]);
+                    else priceNum = '咨询';
+                } else {
+                    priceNum = '咨询';
+                }
+            }
+            return { id, name, price: priceNum };
+        }
+
+        if (cardImg) {
+            cardElement = cardImg.closest('.card');
+            if (cardElement) {
+                const info = extractProductInfo(cardElement);
+                if (info) {
+                    productId = info.id;
+                    productName = info.name;
+                    productPrice = info.price;
+                }
+            }
+        } 
+        else if (priceEl) {
+            cardElement = priceEl.closest('.card');
+            if (cardElement) {
+                const info = extractProductInfo(cardElement);
+                if (info) {
+                    productId = info.id;
+                    productName = info.name;
+                    productPrice = info.price;
+                }
+            }
+        }
+        else if (rentBtn) {
+            cardElement = rentBtn.closest('.card');
+            if (cardElement) {
+                const info = extractProductInfo(cardElement);
+                if (info) {
+                    productId = info.id;
+                    productName = info.name;
+                    productPrice = info.price;
+                }
+            }
+        }
+
+        if (productId && productName) {
+            e.preventDefault();
+            showModal(productId, productName, productPrice);
+        }
+    });
+
+    // 关闭弹窗按钮事件
+    closeModalBtn.addEventListener('click', closeModal);
+    // 点击遮罩关闭
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+            closeModal();
+        }
+    });
+    // 确认预约按钮
+    confirmBookingBtn.addEventListener('click', handleConfirmBooking);
+    // 手机号输入时清除错误样式
+    phoneInput.addEventListener('input', () => {
+        if (phoneError.style.display === 'block') {
+            phoneError.style.display = 'none';
+        }
+    });
+
+    // 支持回车提交
+    phoneInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            handleConfirmBooking();
+        }
+    });
+
+    // 附加：对于price元素，鼠标样式提示可点击
+    const style = document.createElement('style');
+    style.textContent = `
+        .price {
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        .price:hover {
+            opacity: 0.75;
+        }
+        .clickable-img {
+            cursor: pointer;
+        }
+        .card-img.clickable-img:hover {
+            background: #e6edf8;
+        }
+    `;
+    document.head.appendChild(style);
+</script>
+</body>
+</html>
